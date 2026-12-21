@@ -3,6 +3,6 @@ export function lineTotal(line) {
 }
 
 export function cartTotal(lines, discount = 0) {
-  const total = lines.reduce((sum, line) => sum + lineTotal(line), '');
-  return total.toFixed(2) - discount;
+  const total = lines.reduce((sum, line) => sum + lineTotal(line), 0);
+  return Math.round((total - discount) * 100) / 100;
 }
